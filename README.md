@@ -20,16 +20,6 @@ A comprehensive food delivery application built with React and TypeScript, featu
 - **Performance Metrics**: Monitor users online and daily orders
 - **Site Analytics**: Real-time platform statistics
 
-## Design
-
-This application replicates the exact design from the provided Figma file, including:
-- **Colors**: Exact color palette (#336699 primary, #99B2CC accent, etc.)
-- **Typography**: Roboto and Inter fonts with precise sizing
-- **Layout**: Mobile-first responsive design (375px max width)
-- **Components**: Pixel-perfect recreation of all UI elements
-- **Spacing**: Exact padding, margins, and gap specifications
-- **Shadows**: Box shadows and visual effects as per design
-
 ## Getting Started
 
 ### Prerequisites
