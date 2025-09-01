@@ -1,94 +1,35 @@
-import React, { useState } from 'react';
-import './App.css';
-import { Screen } from './types';
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import 'react-native-url-polyfill/auto';
 
-// Import screens
-import WelcomeScreen from './screens/WelcomeScreen';
-import LoginScreen from './screens/LoginScreen';
-import HomeScreen from './screens/HomeScreen';
-import CartScreen from './screens/CartScreen';
-import OrderTrackingScreen from './screens/OrderTrackingScreen';
-import DeliveryDashboard from './screens/DeliveryDashboard';
-import DeliveryDetailsScreen from './screens/DeliveryDetailsScreen';
-import AdminDashboard from './screens/AdminDashboard';
+// Import providers and navigation
+import { AuthProvider } from '@/providers/AuthProvider';
+import { CartProvider } from '@/providers/CartProvider';
+import RootNavigator from '@/navigation/RootNavigator';
 
-function App() {
-  const [currentScreen, setCurrentScreen] = useState<Screen>('welcome');
-  const [activeTab, setActiveTab] = useState<string>('home');
+// Create a client for React Query
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 2,
+      staleTime: 5 * 60 * 1000, // 5 minutes
+    },
+  },
+});
 
-  const handleNavigation = (screen: Screen) => {
-    setCurrentScreen(screen);
-    
-    // Update active tab when navigating to tab screens
-    if (['home', 'cart', 'orders', 'profile'].includes(screen)) {
-      setActiveTab(screen);
-    }
-  };
-
-  const handleTabChange = (tab: string) => {
-    setActiveTab(tab);
-    if (tab === 'home') {
-      setCurrentScreen('home');
-    } else if (tab === 'cart') {
-      setCurrentScreen('cart');
-    } else if (tab === 'orders') {
-      setCurrentScreen('tracking');
-    } else if (tab === 'profile') {
-      // Could add profile screen here
-      setCurrentScreen('home');
-    }
-  };
-
-  const renderScreen = () => {
-    switch (currentScreen) {
-      case 'welcome':
-        return <WelcomeScreen onNavigate={handleNavigation} />;
-      case 'login':
-      case 'register':
-        return <LoginScreen onNavigate={handleNavigation} />;
-      case 'home':
-        return (
-          <HomeScreen 
-            onNavigate={handleNavigation}
-            activeTab={activeTab}
-            onTabChange={handleTabChange}
-          />
-        );
-      case 'cart':
-        return (
-          <CartScreen 
-            onNavigate={handleNavigation}
-            activeTab={activeTab}
-            onTabChange={handleTabChange}
-          />
-        );
-      case 'tracking':
-        return <OrderTrackingScreen onNavigate={handleNavigation} />;
-      case 'delivery-dashboard':
-        return <DeliveryDashboard onNavigate={handleNavigation} />;
-      case 'delivery-details':
-        return <DeliveryDetailsScreen onNavigate={handleNavigation} />;
-      case 'admin-dashboard':
-        return <AdminDashboard onNavigate={handleNavigation} />;
-      default:
-        return <WelcomeScreen onNavigate={handleNavigation} />;
-    }
-  };
-
+export default function App(): JSX.Element {
   return (
-    <div className="app-container">
-      {renderScreen()}
-      
-      {/* Quick navigation for demo purposes */}
-      <div className="demo-nav">
-        <button onClick={() => handleNavigation('welcome')}>Welcome</button>
-        <button onClick={() => handleNavigation('home')}>Home</button>
-        <button onClick={() => handleNavigation('cart')}>Cart</button>
-        <button onClick={() => handleNavigation('delivery-dashboard')}>Delivery</button>
-        <button onClick={() => handleNavigation('admin-dashboard')}>Admin</button>
-      </div>
-    </div>
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <CartProvider>
+            <RootNavigator />
+            <StatusBar style="auto" />
+          </CartProvider>
+        </AuthProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
   );
 }
-
-export default App;
