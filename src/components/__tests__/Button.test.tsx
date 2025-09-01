@@ -27,20 +27,20 @@ describe('Button Component', () => {
   });
 
   it('renders loading state correctly', () => {
-    const { getByTestId, queryByText } = render(
+    const { queryByText, UNSAFE_getByType } = render(
       <Button title="Test Button" onPress={mockOnPress} loading />
     );
     
-    expect(getByTestId('activity-indicator')).toBeTruthy();
+    expect(UNSAFE_getByType('ActivityIndicator')).toBeTruthy();
     expect(queryByText('Test Button')).toBeNull();
   });
 
   it('is disabled when loading', () => {
-    const { getByText } = render(
+    const { UNSAFE_getByType } = render(
       <Button title="Test Button" onPress={mockOnPress} loading />
     );
     
-    const button = getByText('Test Button').parent;
+    const button = UNSAFE_getByType('TouchableOpacity');
     fireEvent.press(button);
     expect(mockOnPress).not.toHaveBeenCalled();
   });
@@ -55,49 +55,67 @@ describe('Button Component', () => {
   });
 
   it('applies correct styles for primary variant', () => {
-    const { getByText } = render(
+    const { UNSAFE_getByType } = render(
       <Button title="Test Button" onPress={mockOnPress} variant="primary" />
     );
     
-    const button = getByText('Test Button').parent;
-    expect(button).toHaveStyle({ backgroundColor: '#007AFF' });
+    const button = UNSAFE_getByType('TouchableOpacity');
+    expect(button.props.style).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ backgroundColor: '#007AFF' })
+      ])
+    );
   });
 
   it('applies correct styles for outline variant', () => {
-    const { getByText } = render(
+    const { UNSAFE_getByType } = render(
       <Button title="Test Button" onPress={mockOnPress} variant="outline" />
     );
     
-    const button = getByText('Test Button').parent;
-    expect(button).toHaveStyle({ 
-      backgroundColor: 'transparent',
-      borderWidth: 1,
-      borderColor: '#007AFF'
-    });
+    const button = UNSAFE_getByType('TouchableOpacity');
+    expect(button.props.style).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ 
+          backgroundColor: 'transparent',
+          borderWidth: 1,
+          borderColor: '#007AFF'
+        })
+      ])
+    );
   });
 
   it('applies correct styles for different sizes', () => {
-    const { getByText: getSmall } = render(
+    const { UNSAFE_getByType: getSmallButton } = render(
       <Button title="Small" onPress={mockOnPress} size="small" />
     );
-    const { getByText: getLarge } = render(
+    const { UNSAFE_getByType: getLargeButton } = render(
       <Button title="Large" onPress={mockOnPress} size="large" />
     );
     
-    const smallButton = getSmall('Small').parent;
-    const largeButton = getLarge('Large').parent;
+    const smallButton = getSmallButton('TouchableOpacity');
+    const largeButton = getLargeButton('TouchableOpacity');
     
-    expect(smallButton).toHaveStyle({ minHeight: 32 });
-    expect(largeButton).toHaveStyle({ minHeight: 52 });
+    expect(smallButton.props.style).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ minHeight: 32 })
+      ])
+    );
+    expect(largeButton.props.style).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ minHeight: 52 })
+      ])
+    );
   });
 
   it('applies custom styles', () => {
     const customStyle = { backgroundColor: 'red' };
-    const { getByText } = render(
+    const { UNSAFE_getByType } = render(
       <Button title="Test Button" onPress={mockOnPress} style={customStyle} />
     );
     
-    const button = getByText('Test Button').parent;
-    expect(button).toHaveStyle(customStyle);
+    const button = UNSAFE_getByType('TouchableOpacity');
+    expect(button.props.style).toEqual(
+      expect.arrayContaining([customStyle])
+    );
   });
 });

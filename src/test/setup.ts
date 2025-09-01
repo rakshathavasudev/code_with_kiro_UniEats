@@ -1,5 +1,14 @@
 import '@testing-library/jest-native/extend-expect';
 
+// Mock AsyncStorage
+jest.mock('@react-native-async-storage/async-storage', () => ({
+  setItem: jest.fn(() => Promise.resolve()),
+  getItem: jest.fn(() => Promise.resolve(null)),
+  removeItem: jest.fn(() => Promise.resolve()),
+  clear: jest.fn(() => Promise.resolve()),
+  getAllKeys: jest.fn(() => Promise.resolve([])),
+}));
+
 // Mock Expo modules
 jest.mock('expo-constants', () => ({
   expoConfig: {
@@ -11,9 +20,9 @@ jest.mock('expo-constants', () => ({
 }));
 
 jest.mock('expo-secure-store', () => ({
-  setItemAsync: jest.fn(),
-  getItemAsync: jest.fn(),
-  deleteItemAsync: jest.fn(),
+  setItemAsync: jest.fn(() => Promise.resolve()),
+  getItemAsync: jest.fn(() => Promise.resolve(null)),
+  deleteItemAsync: jest.fn(() => Promise.resolve()),
 }));
 
 jest.mock('expo-notifications', () => ({
@@ -35,6 +44,17 @@ jest.mock('expo-device', () => ({
 // Mock React Native modules
 jest.mock('react-native-maps', () => 'MapView');
 
+// Mock Alert
+jest.mock('react-native', () => {
+  const RN = jest.requireActual('react-native');
+  return {
+    ...RN,
+    Alert: {
+      alert: jest.fn(),
+    },
+  };
+});
+
 // Mock Supabase
 jest.mock('@supabase/supabase-js', () => ({
   createClient: jest.fn(() => ({
@@ -44,6 +64,8 @@ jest.mock('@supabase/supabase-js', () => ({
       signOut: jest.fn(),
       getUser: jest.fn(),
       getSession: jest.fn(),
+      refreshSession: jest.fn(),
+      resetPasswordForEmail: jest.fn(),
       onAuthStateChange: jest.fn(() => ({ data: { subscription: { unsubscribe: jest.fn() } } })),
     },
     from: jest.fn(() => ({
@@ -52,6 +74,7 @@ jest.mock('@supabase/supabase-js', () => ({
       order: jest.fn().mockReturnThis(),
       single: jest.fn(),
       update: jest.fn().mockReturnThis(),
+      insert: jest.fn().mockReturnThis(),
       is: jest.fn().mockReturnThis(),
     })),
     functions: {
