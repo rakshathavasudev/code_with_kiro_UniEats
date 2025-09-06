@@ -30,7 +30,7 @@
   - Write unit tests for authentication service functions
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 8.1, 8.3, 8.4_
 
-- [ ] 4. Create database schema and Row Level Security policies
+- [x] 4. Create database schema and Row Level Security policies
   - Create SQL migration files for database schema setup
   - Implement complete database schema with all tables and relationships (user_profiles, venues, menu_items, orders)
   - Create enumerated types for user roles, order status, and payment status
@@ -85,7 +85,7 @@
   - Write unit tests for cart operations and calculations
   - _Requirements: 4.1, 4.2, 4.3, 4.4, 5.1_
 
-- [ ] 10. Implement order creation and payment processing
+- [x] 10. Implement order creation and payment processing
   - Create Edge Function for order creation with business logic validation
   - Implement mock payment processing with automatic approval
   - Build checkout screen with order summary and payment interface
@@ -94,7 +94,7 @@
   - Write integration tests for complete order creation flow
   - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 11. Build real-time order tracking system
+- [x] 11. Build real-time order tracking system
   - Implement Supabase Realtime subscriptions for order status updates
   - Create order tracking screen with status timeline and progress indicators
   - Build real-time order list for students showing active and past orders
