@@ -41,7 +41,10 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 300px;
+  /* Allow welcome content to span on wider screens */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
 .logo {
@@ -221,6 +224,19 @@
   border: 1px solid #000000;
 }
 
+.button-outline {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.12);
+  color: #000000;
+}
+
+.button-text {
+  background: transparent;
+  color: #000000;
+  padding: 8px;
+  border-radius: 6px;
+}
+
 .button-full-width {
   width: 100%;
 }
@@ -259,6 +275,9 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  padding: 0 16px; /* Add spacing on larger screens */
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .section {
@@ -376,10 +395,10 @@
 .bottom-nav {
   position: fixed;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  transform: none;
   width: 100%;
-  max-width: 375px;
+  max-width: none; /* Use entire screen width */
   background-color: #ffffff;
   box-shadow: 0px 0px 6px 0px rgba(0, 0, 0, 0.12);
   display: flex;
@@ -746,5 +765,38 @@
   .bottom-nav {
     left: 0;
     transform: none;
+  }
+}
+
+/* Desktop and tablet adjustments: make layouts span the width */
+@media (min-width: 768px) {
+  /* Make welcome content stretch with margins */
+  .welcome-content {
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  /* Wrap restaurant grid for large screens */
+  .restaurant-grid {
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+
+  .restaurant-card {
+    width: calc(25% - 12px);
+    flex: 0 0 calc(25% - 12px);
+  }
+
+  /* widen sections and main content */
+  .section, .home-content, .delivery-details, .delivery-dashboard, .admin-content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Keep bottom nav visible but spanning full width (desktop layout enhancement is optional) */
+  .bottom-nav {
+    left: 0;
+    transform: none;
+    max-width: none;
   }
 }

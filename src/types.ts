@@ -3,3 +3,13 @@ export type Screen = 'welcome' | 'login' | 'register' | 'home' | 'cart' | 'order
 export interface NavigationProps {
   onNavigate: (screen: Screen) => void;
 }
+
+// Analytics types used by logger
+export type AnalyticsEventName = string;
+
+export interface AnalyticsEvent {
+  name: AnalyticsEventName;
+  properties?: Record<string, any>;
+  timestamp: string;
+  userId?: string;
+}

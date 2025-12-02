@@ -1,0 +1,115 @@
+.debug-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.debug-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.subtitle {
+  color: #666;
+  margin-top: 4px;
+}
+
+.debug-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-button {
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: #f8f9fa;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.filter-button.active {
+  background: #007aff;
+  color: white;
+}
+
+.icon-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.logs-list {
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+}
+
+.log-item {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-left: 3px solid #e9ecef;
+}
+
+.log-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.log-level {
+  font-family: monospace;
+  font-weight: 600;
+  min-width: 50px;
+}
+
+.log-timestamp {
+  color: #999;
+  font-size: 12px;
+}
+
+.log-message {
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.log-data {
+  font-family: monospace;
+  background: #f8f9fa;
+  padding: 8px;
+  border-radius: 4px;
+  color: #666;
+  white-space: pre-wrap;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.debug-footer {
+  padding: 16px;
+  background: #fff;
+  border-top: 1px solid #e9ecef;
+}
+
+.refresh-button {
+  width: 100%;
+}
